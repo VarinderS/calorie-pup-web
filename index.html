@@ -1,73 +1,98 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calorie Pup — Track meals and build a daily streak</title>
-<meta name="description" content="Log meals by photo, voice or text. Get calorie and macro estimates, complete daily missions and build a streak with Calorie Pup.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#fffbef;color:#193f32;font:18px/1.55 system-ui,sans-serif}
-header,main,footer{width:min(1120px,90%);margin:auto}
-header,footer,.brand{display:flex;align-items:center;justify-content:space-between}
-header{padding:26px 0}
-.brand,h1,h2,a{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:900;letter-spacing:-.04em}
-.brand{gap:9px;font-size:25px}
-.brand svg{width:34px;transform:rotate(-16deg)}
-header span{font-size:14px;font-weight:750;padding:7px 15px;background:#ffdf85;border-radius:30px}
-.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:4%;padding:44px 0 72px}
-h1{font-size:clamp(48px,6.1vw,82px);letter-spacing:-.065em;line-height:1.02;margin:0}
-h1 span{color:#297557}
-p{margin:20px 0 0;color:#40574f}
-.hero p{max-width:48ch;font-size:clamp(18px,1.6vw,21px)}
-.hero img{width:100%;height:auto}
-a{display:inline-block;margin-top:28px;border-radius:40px;background:#193f32;color:white;padding:15px 26px;text-decoration:none;letter-spacing:0;font-size:16px}
-a:hover{background:#297557}
-#how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-article{padding:30px;border-radius:28px;background:#ffedba}
-article:nth-child(2){background:#d9efdc}
-article:nth-child(3){background:#ffdfcb}
-small{font-size:13px;letter-spacing:.09em;font-weight:800;text-transform:uppercase}
-h2{font-size:27px;line-height:1.15;margin:12px 0 0}
-article p{font-size:17px;margin-top:12px}
-footer{margin-top:54px;border-top:1px solid #193f3230;padding:24px 0 36px;font-size:14px;gap:12px;flex-wrap:wrap}
-@media(max-width:800px){
-.hero,#how{grid-template-columns:1fr;gap:22px}
-.hero{text-align:center;padding:34px 0}
-.hero p,.hero img{margin-inline:auto}
-.hero img{max-width:380px}
-.brand{font-size:20px;gap:5px}.brand svg{width:26px}header span{font-size:12px;padding:6px 10px}
-}
-</style>
-<header>
-  <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><ellipse cx="5" cy="16" rx="4" ry="6"/><ellipse cx="14" cy="9" rx="4.5" ry="6.5"/><ellipse cx="26" cy="9" rx="4.5" ry="6.5"/><ellipse cx="35" cy="16" rx="4" ry="6"/><path d="M8 27Q20 7 32 27C38 39 26 35 20 35S2 39 8 27"/></svg>Calorie Pup</div>
-  <span>Coming soon</span>
-</header>
-<main>
-  <section class="hero">
-    <div>
-      <h1>Log your meals.<br><span>Grow your streak.</span></h1>
-      <p>Snap a photo, say what you ate, or type it in. Calorie Pup estimates calories and macros, then gives you little missions to keep you coming back.</p>
-      <a href="#how">How it works &nbsp; ↓</a>
-    </div>
-    <img src="pup.svg" width="500" height="440" alt="A happy puppy peeking over a bowl of greens and tomatoes">
-  </section>
-  <section id="how" aria-label="How it works">
-    <article>
-      <small>01 / Log a meal</small>
-      <h2>“Two eggs and toast.”</h2>
-      <p>That’s enough to start a breakfast log. Review the estimate, adjust the portions, and save your usual breakfast to favourites.</p>
-    </article>
-    <article>
-      <small>02 / Check your day</small>
-      <h2>What’s left for dinner?</h2>
-      <p>See how your calories, protein, carbs and fat add up against your daily goals. You can track water and exercise here too.</p>
-    </article>
-    <article>
-      <small>03 / Play along</small>
-      <h2>Make tomorrow day two.</h2>
-      <p>Check in each day to build a streak. Complete missions to earn XP, collect badges and see how you stack up against friends.</p>
-    </article>
-  </section>
-</main>
-<footer><strong>Calorie Pup</strong><span>Nutrition estimates are approximate.</span></footer>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calorie Pup | Food log and calorie tracker</title>
+  <meta name="description" content="Log meals by photo, voice or text. Calorie Pup estimates calories and macros, saves your favourite meals and helps you build a daily streak.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff;
+      --card: #f4f4f5;
+      --ink: #0a0a0b;
+      --secondary: #62626a;
+      --border: #e4e4e7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000;
+        --card: #141416;
+        --ink: #f5f5f6;
+        --secondary: #a0a0a8;
+        --border: #26262a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
+    header { padding: 48px 0 8px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    .intro { color: var(--secondary); margin-bottom: 28px; }
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font: inherit;
+      font-weight: 600;
+      opacity: 1;
+    }
+    .availability { color: var(--secondary); font-size: 15px; margin-top: 12px; }
+    .features { display: grid; gap: 12px; margin-top: 40px; }
+    article { background: var(--card); border-radius: 18px; padding: 20px 22px; }
+    h2 { font-size: inherit; margin: 0 0 2px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Calorie Pup</h1>
+      <p class="intro">Snap a photo of your meal or describe it in your own words. Calorie Pup estimates the calories, protein, carbs and fat.</p>
+      <button type="button" disabled aria-describedby="availability">Download on the App Store</button>
+      <p class="availability" id="availability">Coming soon for iPhone</p>
+    </header>
+    <section class="features" aria-label="How it works">
+      <article>
+        <h2>“Two eggs and toast”</h2>
+        <p>Say it or type it to log breakfast. If you forgot the butter, you can add it when you review the estimate.</p>
+      </article>
+      <article>
+        <h2>Same breakfast tomorrow?</h2>
+        <p>Save it to your favourites or pick it from your recent meals.</p>
+      </article>
+      <article>
+        <h2>Plan dinner</h2>
+        <p>Check how many calories you have left today and how much protein you still need to hit your goal.</p>
+      </article>
+      <article>
+        <h2>Keep your streak going</h2>
+        <p>Check in each day to build a streak. Earn XP for missions like logging a meal, then compare scores with friends.</p>
+      </article>
+    </section>
+    <footer>
+      <span>© Calorie Pup</span>
+      <span>Nutrition estimates are approximate.</span>
+    </footer>
+  </main>
+</body>
 </html>
